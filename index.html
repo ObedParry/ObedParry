@@ -1,141 +1,428 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<script>document.documentElement.classList.add('js')</script>
-<title>OB | Voice Actor | Audiobook Narrator | Storyteller</title>
-<meta name="description" content="Voice Actor | Audiobook Narrator | Storyteller. Based in Accra. I narrate audiobooks by Bishop Dag Heward-Mills, distributed on Spotify, Storytel, Findaway Voices, Bibliotheca, Hoopla and others." />
-<meta name="theme-color" content="#1a1a18" />
-<meta property="og:title" content="OB | Voice Actor | Audiobook Narrator | Storyteller" />
-<meta property="og:description" content="Voice Actor | Audiobook Narrator | Storyteller. Based in Accra." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Obed Parry | AI Workflow Builder and Obsidian Vault Designer</title>
+  <meta name="description" content="Obsidian vaults and AI agent setups for students and small businesses. Voice actor and audiobook narrator in Accra, Ghana.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for Ghanaian textile colors */
+    :root {
+      --vlisco-red: #e4475f;
+      --vlisco-gold: #f6c453;
+      --vlisco-green: #19b7a0;
+      --vlisco-blue: #1746e8;
+      --vlisco-purple: #5b1d6b;
+      --kente-yellow: #f9c9dc;
+      --kente-green: #111;
+      --kente-red: #f4361e;
+      --kente-black: #161616;
+      --background-dark: #080808;
+      --card-bg: #0c0c0c;
+      --text-primary: #f3f2f0;
+      --text-secondary: #aaa;
+      --accent-gold: #f6c453;
+      --accent-red: #e4475f;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--background-dark);
+      color: var(--text-primary);
+      font: 16px/1.65 "DM Sans", system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    
+    main, header, footer {
+      max-width: 1120px;
+      margin: auto;
+      border-inline: 1px solid #222;
+      background: var(--card-bg);
+    }
+
+    /* Header - sticky with Ghanaian accent */
+    header {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      padding: 12px 32px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #222;
+      z-index: 2;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    header b { color: #fff; font-size: 18px; margin-right: auto; }
+    
+    /* Navigation links */
+    header a {
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    header a:hover { color: var(--accent-gold); }
+
+    section { padding: 72px 32px; border-bottom: 1px solid #222; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .gold { background: var(--vlisco-gold); color: #111; border-color: var(--vlisco-gold); }
+    
+    /* Two-column layout */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    
+    /* Hero section with textile-inspired background */
+    .hero {
+      padding: 0;
+    }
+    .hero > div:first-child {
+      padding: 80px 32px;
+      background: linear-gradient(135deg, var(--vlisco-purple) 0%, var(--vlisco-blue) 25%, var(--vlisco-red) 45%, var(--vlisco-gold) 65%, var(--vlisco-green) 85%);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      line-height: 1;
+      letter-spacing: -.035em;
+      margin: 12px 0 22px;
+      color: #fff;
+    }
+    .hero p { color: #e8e6e2; }
+    
+    .k, small, code { 
+      font-family: "JetBrains Mono", monospace; 
+      font-size: 12px; 
+      color: var(--text-secondary); 
+    }
+    
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0; }
+    
+    /* Stats section */
+    .stats { display: flex; gap: 48px; border-top: 1px solid #222; padding-top: 22px; }
+    .stats b { display: block; font-size: 26px; color: #fff; }
+    
+    /* Photo section with kente-inspired placeholder */
+    .photo {
+      position: relative;
+      align-self: stretch;
+      min-height: 520px;
+      background: 
+        radial-gradient(circle at 30% 50%, var(--kente-green) 0%, var(--kelte-yellow) 23%),
+        linear-gradient(120deg, var(--kente-red), var(--kente-black));
+      background-size: cover;
+      background-position: top;
+    }
+    .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(0.5);
+    }
+    .photo.onerror { /* This won't work inline, using JS fallback */ }
+    
+    /* Grid for skills/features */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 36px;
+    }
+    .grid article {
+      padding: 24px;
+      border: 1px solid var(--vlisco-purple);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card-bg);
+    }
+    .grid small { color: var(--text-secondary); }
+    .grid h3 { margin: 0; font-size: 1rem; color: #fff; }
+    .grid p { color: var(--text-secondary); flex: 1; }
+    .soon {
+      margin-top: auto;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #888;
+      background: #181818;
+    }
+    
+    /* Stores/voice section */
+    .stores {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .stores span { font-size: 12px; color: #777; }
+    
+    /* Posts/works grid */
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 20px;
+      margin-top: 32px;
+    }
+    .post { aspect-ratio: 16/9; border-radius: 10px; margin-bottom: 12px; position: relative; overflow: hidden; }
+    .post .art {
+      width: 100%;
+      height: 100%;
+      background: conic-gradient(from 45deg, var(--vlisco-red) 25%, var(--vlisco-blue) 0 50%, var(--kente-yellow) 0 75%, var(--kente-black) 0);
+      background-size: cover;
+    }
+    .post code {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: #181818;
+      border: 1px solid #292929;
+      border-radius: 6px;
+      padding: 4px 9px;
+      display: inline-block;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .post h3 {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      margin: 0;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    }
+    
+    /* About section */
+    .two.id-about { grid-template-columns: 1fr; }
+    .about .photo {
+      min-height: 420px;
+      background: 
+        radial-gradient(circle at 30% 50%, var(--vlisco-green) 0%, var(--vlisco-gold) 25%),
+        linear-gradient(120deg, var(--vlisco-blue), var(--vlisco-red));
+      background-size: cover;
+    }
+    .about .box {
+      border: 1px solid var(--vlisco-purple);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+      background: var(--card-bg);
+    }
+    .about h2 { font-size: 2rem; margin-bottom: 1rem; color: #fff; }
+    .about p { color: var(--text-secondary); }
+    .about .row { margin: 20px 0; }
+    
+    /* Footer */
+    footer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 32px;
+    }
+    footer a { display: block; color: var(--text-secondary); font-size: 14px; margin-top: 8px; }
+    footer a:hover { color: var(--accent-gold); }
+    
+    /* Mobile responsive */
+    @media (max-width: 800px) {
+      .two, .grid, .posts { grid-template-columns: 1fr; }
+      .photo { min-height: 420px; }
+      footer { grid-template-columns: 1fr 1fr; }
+      header { position: static; }
+      .stats { gap: 24px; }
+    }
+  </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="nav">
-  <a class="brand" href="#top" aria-label="OB — home">
-    OB<span class="brand-mark" aria-hidden="true"></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
+  <header>
+    <b>Obed Parry</b>
+    <a href="#skills">Skills</a>
+    <a href="#work">Building</a>
     <a href="#voice">Voice</a>
-    <a href="#builds">Builds</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+    <a href="#about">About</a>
+    <a class="btn gold" href="https://wa.me/233594246972">WhatsApp me</a>
+  </header>
 
-<main>
-    <section class="hero" id="top">
-    <div class="hero-inner">
-      <p class="eyebrow reveal">Voice Actor · Audiobook Narrator · Storyteller · Accra</p>
-      <h1 class="hero-title">OB</h1>
-      <p class="hero-sub reveal">I narrate audiobooks by Bishop Dag Heward-Mills, distributed on Spotify, Storytel, Findaway Voices, Bibliotheca, Hoopla and others.</p>
-    </div>
-    <div class="scroll-cue reveal" aria-hidden="true"><span></span>scroll</div>
-  </section>
+  <main>
+    <!-- Hero section -->
+    <section class="hero two">
+      <div>
+        <div class="k">AI workflows and Obsidian vaults, by Obed Parry</div>
+        <h1>Make your own notes work for you.</h1>
+        <p>I build Obsidian vaults and AI agent setups for students and small businesses, using what they already have.</p>
+        <div class="row">
+          <a class="btn gold" href="#about">Get the free lesson</a>
+          <a class="btn" href="#skills">See what I do</a>
+        </div>
+        <div class="stats">
+          <div><b>6</b><small>Hermes agent profiles</small></div>
+          <div><b>8+</b><small>audiobooks narrated</small></div>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="photo.jpg" alt="Obed Parry" onerror="this.style.display='none'">
+      </div>
+    </section>
 
-  <section id="voice" class="voice">
-    <div class="section-inner">
-      <p class="kicker reveal">Voice</p>
-      <h2 class="reveal">Audiobooks & Narration</h2>
-      <p class="voice-lead reveal">I narrate audiobooks by <strong>Bishop Dag Heward-Mills</strong>, distributed on Spotify, Storytel, Findaway Voices, Bibliotheca, Hoopla and others. <a href="https://speakthewordaudio.com" target="_blank" rel="noopener">View publisher pages →</a></p>
-      
-      <div class="voice-items">
-        <article class="voice-item reveal">
-          <h3>Speak The Word Audio</h3>
-          <p>Bishop Dag Heward-Mills titles — distributed worldwide on 34+ platforms including Spotify, Storytel, Findaway Voices, Bibliotheca, Hoopla.</p>
-          <a href="https://speakthewordaudio.com" target="_blank" rel="noopener" class="voice-link">View on speakthewordaudio.com →</a>
+    <!-- What I do section -->
+    <section class="two">
+      <h2>Collecting notes is easy. Using them is the hard part.</h2>
+      <p>Slides, PDFs, chats and ideas pile up. I set up simple systems and agents that help you find, understand and use them, and I check what the agents actually did.</p>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills">
+      <h2>What I can set up with you</h2>
+      <p>Guides and free downloads are on the way. You can ask about any of these now.</p>
+      <div class="grid">
+        <article>
+          <small>01</small>
+          <h3>Obsidian vaults</h3>
+          <p>Study and business vaults built around your own material.</p>
+          <div><code>student vault</code><code>business vault (planned)</code></div>
+          <span class="soon">Guide coming soon</span>
+        </article>
+        <article>
+          <small>02</small>
+          <h3>Hermes setup</h3>
+          <p>Getting an agent working for your daily tasks.</p>
+          <div><code>first agent</code><code>Discord</code><code>bot profiles</code></div>
+          <span class="soon">Guide coming soon</span>
+        </article>
+        <article>
+          <small>03</small>
+          <h3>Checking agent work</h3>
+          <p>Make sure an agent did what it says it did.</p>
+          <div><code>evidence first</code><code>verify on disk</code></div>
+          <span class="soon">Guide coming soon</span>
+        </article>
+        <article>
+          <small>04</small>
+          <h3>Working on $0</h3>
+          <p>Free tools for people starting out.</p>
+          <div><code>free models</code><code>local models (next)</code></div>
+          <span class="soon">Guide coming soon</span>
+        </article>
+        <article>
+          <small>05</small>
+          <h3>Video and voice</h3>
+          <p>Narration, explainers and promo videos.</p>
+          <div><code>audiobooks</code><code>explainers</code></div>
+          <span class="soon">Guide coming soon</span>
+        </article>
+        <article>
+          <small>06</small>
+          <h3>Websites with agents</h3>
+          <p>Refreshing and building sites with AI agents.</p>
+          <div><code>portfolio</code><code>small business</code></div>
+          <span class="soon">Guide coming soon</span>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- Voice narration section -->
+    <section class="stores" id="voice">
+      <span class="k">Hear my narration on</span>
+      <a href="https://libro.fm/audiobooks/9798882332982-who-is-he-that-overcometh-the-world">Libro.fm</a>
+      <a href="https://www.audiobooksnow.com/audiobook/prayer-changes-things/10343598/">AudiobooksNow</a>
+      <a href="https://speakthewordaudio.com/books/prayer-changes-things">Speak The Word Audio</a>
+    </section>
 
-
-  <section id="builds" class="builds">
-    <div class="section-inner">
-      <p class="kicker reveal">Builds</p>
-      <h2 class="reveal">Software & Systems</h2>
-      <div class="build-grid">
-        <article class="build-card reveal">
+    <!-- Work/Building section -->
+    <section id="work">
+      <h2>What I'm building</h2>
+      <div class="posts">
+        <article>
+          <div class="art"></div>
+          <code>In development</code>
           <h3>StudiaOS</h3>
-          
-          <p>Learning system in Obsidian with AI study loop, Discord onboarding bot, Paystack payments.</p>
-
+          <p>Turn lecture notes and slides into revision.</p>
         </article>
-        <article class="build-card reveal">
-          <h3>Hermes Bot Team</h3>
-          <p>Five specialised agents built on Hermes Agent</p>
+        <article>
+          <div class="art"></code>Set up, testing</h3>
+          <h3>My Hermes agent team</h3>
+          <p>Six profiles: chief of staff, product, research, growth, voice studio, social.</p>
         </article>
-        <article class="build-card reveal">
-          <h3>Business Vault</h3>
-          
-          <p>Obsidian workspace for small businesses: invoices, customers, projects, Ghana compliance.</p>
-          <span class="build-link">Private, available on request</span>
+        <article>
+          <div class="art"></code>Practice</h3>
+          <h3>Hermes for students and friends</h3>
+          <p>Setting people up with Hermes for their work.</p>
+        </article>
+        <article>
+          <div class="art"></code>Audio</h3>
+          <h3>Audiobook narration</h3>
+          <p>Titles by Bishop Dag Heward-Mills.</p>
+        </article>
+        <article>
+          <div class="art"></code>Video</h3>
+          <h3>My YouTube channels</h3>
+          <p>Games with Friends and Parryville GH.</p>
+        </article>
+        <article>
+          <div class="art"></code>Coming soon</h3>
+          <h3>Free lessons</h3>
+          <p>Beginner lessons on Obsidian and AI workflows.</p>
         </article>
       </div>
-      
-    </div>
-  </section>
+    </section>
 
-  <section id="services" class="services">
-    <div class="section-inner">
-      <p class="kicker reveal">Services</p>
-      <h2 class="reveal">What I Do</h2>
-      <ul class="services-list">
-        <li class="reveal">Audiobooks</li>
-        <li class="reveal">Commercials</li>
-        <li class="reveal">Corporate Narration</li>
-        <li class="reveal">Explainers</li>
-        <li class="reveal">Documentary</li>
-        <li class="reveal">E-learning</li>
-        <li class="reveal">YouTube</li>
-        <li class="reveal">Church & Ministry Media</li>
-        <li class="reveal">Event Announcements</li>
-        <li class="reveal">Character & Game Voices</li>
-        <li class="reveal">Podcast Intros</li>
-        <li class="reveal">IVR</li>
-        <li class="reveal">Promos</li>
-        <li class="reveal">CTA Growth Co — digital marketing for small businesses (GHS pricing)</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="section-inner">
-      <p class="kicker reveal">Contact</p>
-      <h2 class="reveal">Let's Work Together</h2>
-      <div class="contact-links">
-        <a class="contact-btn" href="https://wa.me/233594246972" target="_blank" rel="noopener">
-                  <span class="contact-icon" aria-hidden="true">💬</span>
-                  <span>WhatsApp</span>
-                </a>
-        <a class="contact-btn" href="mailto:parryvillegh87@gmail.com">
-          <span class="contact-icon" aria-hidden="true">✉️</span>
-          <span>Email</span>
-        </a>
-        <a class="contact-btn" href="https://x.com/parryvilleGH" target="_blank" rel="noopener">
-          <span class="contact-icon" aria-hidden="true">𝕏</span>
-          <span>@parryvilleGH</span>
-        </a>
+    <!-- About section -->
+    <section class="two" id="about">
+      <div class="photo">
+        <img src="photo.jpg" alt="Obed Parry" onerror="this.style.display='none'">
       </div>
-      <p class="contact-note reveal"><em>Based in Spintex, Accra. I reply on WhatsApp the same day.</em></p>
+      <div>
+        <h2>Hi, I'm Obed Parry</h2>
+        <p>I'm a voice actor and audiobook narrator based in Accra, Ghana. I'm also building StudiaOS and learning in public with Hermes and Obsidian.</p>
+        <div class="box">
+          <h3>Free beginner lesson, coming soon</h3>
+          <p>Obsidian and AI basics, tied to real work.</p>
+          <div class="row">
+            <a class="btn gold" href="https://wa.me/233594246972?text=Tell%20me%20when%20the%20free%20lesson%20is%20ready">Tell me when it's ready</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <small>Learn</small>
+      <a href="#skills">Skills</a>
+      <a href="#about">Free lesson</a>
     </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <p class="footer-rights">All rights reserved. No AI training.</p>
-    <p class="footer-credit">Designed & built with <a href="https://github.com/bswxyz/formwork-resonance" target="_blank" rel="noopener">Resonance</a> (MIT) · <a href="https://github.com/vallafederico/smooothy" target="_blank" rel="noopener">smooothy</a> (MIT) · Fonts: Fraunces, JetBrains Mono</p>
-  </div>
-</footer>
-
-<script src="./main.js"></script>
+    <div>
+      <small>Builds</small>
+      <a href="#work">StudiaOS</a>
+      <a href="https://github.com/ParryvilleGH">GitHub</a>
+    </div>
+    <div>
+      <small>Voice</small>
+      <a href="https://obedparrydonkoh.carrd.co/">Voice portfolio</a>
+    </div>
+    <div>
+      <small>Contact</small>
+      <a href="https://wa.me/233594246972">WhatsApp</a>
+      <a href="mailto:parryvillegh87@gmail.com">Email</a>
+      <a href="https://x.com/parryvilleGH">X</a>
+    </div>
+  </footer>
 </body>
 </html>

@@ -103,7 +103,7 @@ img,canvas{display:block;max-width:100%}
   color:var(--amber);margin-bottom:clamp(18px,3vh,30px)
 }
 .hero-title{
-  font-size:clamp(3.1rem,15.5vw,15rem);line-height:.9;letter-spacing:-.03em;font-weight:600
+  font-size:clamp(3.1rem,11vw,10rem);line-height:.9;letter-spacing:-.03em;font-weight:600
 }
 .hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}.hero-sub{
   max-width:52ch;margin-top:clamp(20px,3.4vh,34px);
