@@ -8,6 +8,6 @@ Voice actor, audiobook narrator and builder. Based in Accra.
 - **Business Vault** — Obsidian workspace for small businesses (invoices, customers, Ghana compliance). Private workspace.
 
 ## Contact
-- Portfolio — https://parryvillegh.github.io
+- Portfolio — 
 - WhatsApp — +233****6972
 - Email — parryvillegh87@gmail.com
